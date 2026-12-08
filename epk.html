@@ -122,6 +122,10 @@ permalink: /epk/
         margin: 12px 0 0;
       }
 
+      .hero__actions {
+        margin-top: 24px;
+      }
+
       section {
         padding: 56px 0 0;
         border-top: 1px solid var(--line);
@@ -219,6 +223,10 @@ permalink: /epk/
         border: 0;
       }
 
+      .watch__print-link {
+        display: none;
+      }
+
       .gallery {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -303,6 +311,23 @@ permalink: /epk/
         .hero__caption h1 { font-size: 32px; }
         .gallery { grid-template-columns: 1fr; }
       }
+
+      @media print {
+        .hero__image { aspect-ratio: auto; height: 600px; }
+        @page { margin: 0; }
+        html, body {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .hero__actions, .hero__download, .media-download { display: none; }
+        .watch__embed { display: none; }
+        .watch__print-link {
+          display: block;
+          color: var(--accent);
+          font-family: "Courier New", Courier, monospace;
+          font-size: 13px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -325,6 +350,10 @@ permalink: /epk/
       <div class="hero__caption">
         <h1>Foon</h1>
         <p>Electro-acoustic duo. Debut EP <em>Everything Is</em>, 2026, on Relativistic Records.</p>
+        <div class="actions hero__actions">
+          <a class="btn btn--accent" href="{{ '/epk/assets/downloads/foon-epk.pdf' | relative_url }}" download="Foon - EPK.pdf">Download EPK</a>
+          <a class="btn" href="{{ '/epk/assets/downloads/foon-technical-rider.pdf' | relative_url }}" download="Foon - Technical Rider.pdf">Download Rider</a>
+        </div>
       </div>
     </header>
 
@@ -367,6 +396,7 @@ permalink: /epk/
             loading="lazy"
           ></iframe>
         </div>
+        <a class="watch__print-link" href="https://www.youtube.com/watch?v={{ video.id }}{% if video.start %}&t={{ video.start }}s{% endif %}">Watch: youtube.com/watch?v={{ video.id }}</a>
       </section>
 
       <section class="photos">
