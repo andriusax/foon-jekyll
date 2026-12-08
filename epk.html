@@ -90,7 +90,7 @@ permalink: /epk/
       .hero__image {
         margin-top: 32px;
         width: 100%;
-        max-width: 600px;
+        max-width: 720px;
         margin-left: auto;
         margin-right: auto;
         aspect-ratio: 2 / 3;
@@ -201,64 +201,22 @@ permalink: /epk/
         color: var(--bg);
       }
 
-      .watch {
+      .watch__embed {
         position: relative;
-        display: block;
         width: 100%;
-        text-decoration: none;
-      }
-
-      .watch img {
-        width: 100%;
-        display: block;
+        aspect-ratio: 16 / 9;
         border: 1px solid var(--line);
+        overflow: hidden;
       }
 
-      .watch__play {
+      .watch__embed iframe {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.8);
-        width: 64px;
-        height: 64px;
-        border-radius: 50%;
-        background: rgba(13, 13, 13, 0.45);
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
-        border: 1.5px solid rgba(244, 244, 244, 0.7);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-      }
-
-      .watch:hover .watch__play,
-      .watch:focus-visible .watch__play {
-        opacity: 1;
-        background: var(--accent);
-        border-color: var(--accent);
-        transform: translate(-50%, -50%) scale(1);
-      }
-
-      .watch__play::after {
-        content: "";
-        border-style: solid;
-        border-width: 10px 0 10px 16px;
-        border-color: transparent transparent transparent var(--text);
-        margin-left: 4px;
-        transition: border-color 0.18s ease;
-      }
-
-      .watch:hover .watch__play::after {
-        border-color: transparent transparent transparent var(--bg);
-      }
-
-      @media (hover: none) {
-        .watch__play {
-          opacity: 1;
-          transform: translate(-50%, -50%) scale(1);
-        }
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        border: 0;
       }
 
       .gallery {
@@ -368,10 +326,15 @@ permalink: /epk/
       <section class="watch">
         <span class="label">Watch</span>
         {% assign video = site.data.videos.videos.first %}
-        <a class="watch" href="https://www.youtube.com/watch?v={{ video.id }}{% if video.start %}&t={{ video.start }}s{% endif %}" target="_blank" rel="noopener">
-          <img src="{{ '/epk/assets/video-thumb.jpg' | relative_url }}" alt="Foon live session video thumbnail" width="960" height="540">
-          <span class="watch__play" aria-hidden="true"></span>
-        </a>
+        <div class="watch__embed">
+          <iframe
+            src="https://www.youtube.com/embed/{{ video.id }}{% if video.start %}?start={{ video.start }}{% endif %}"
+            title="Foon live session video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
       </section>
 
       <section class="photos">
