@@ -205,6 +205,23 @@ permalink: /epk/
         color: var(--bg);
       }
 
+      .listen__embed {
+        width: 100%;
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+
+      .listen__embed iframe {
+        width: 100%;
+        height: 310px;
+        display: block;
+        border: 0;
+      }
+
+      .listen__print-link {
+        display: none;
+      }
+
       .watch__embed {
         position: relative;
         width: 100%;
@@ -320,8 +337,8 @@ permalink: /epk/
           print-color-adjust: exact;
         }
         .hero__actions, .hero__download, .media-download { display: none; }
-        .watch__embed { display: none; }
-        .watch__print-link {
+        .listen__embed, .watch__embed { display: none; }
+        .listen__print-link, .watch__print-link {
           display: block;
           color: var(--accent);
           font-family: "Courier New", Courier, monospace;
@@ -376,12 +393,17 @@ permalink: /epk/
 
       <section class="listen">
         <span class="label">Listen</span>
-        <div class="actions">
-          {% assign release = site.data.releases.releases.first %}
-          {% if release.listen_url and release.listen_url != "" %}
-            <a class="btn btn--accent" href="{{ release.listen_url }}" target="_blank" rel="noopener">Listen — {{ release.title }} ({{ release.year }})</a>
-          {% endif %}
+        <div class="listen__embed">
+          <iframe
+            src="https://bandcamp.com/EmbeddedPlayer/album=1306781103/size=large/bgcol=0d0d0d/linkcol=ed3424/tracklist=true/artwork=small/transparent=true/"
+            seamless
+            title="Foon — Everything Is on Bandcamp"
+            loading="lazy"
+          >
+            <a href="https://foonsound.bandcamp.com/album/everything-is">Everything Is by Foon</a>
+          </iframe>
         </div>
+        <a class="listen__print-link" href="https://foonsound.bandcamp.com/album/everything-is">Listen: foonsound.bandcamp.com/album/everything-is</a>
       </section>
 
       <section class="watch">
