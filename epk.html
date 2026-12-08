@@ -252,6 +252,7 @@ permalink: /epk/
 
       .gallery img {
         width: 100%;
+        height: auto;
         display: block;
         border: 1px solid var(--line);
       }
@@ -375,22 +376,6 @@ permalink: /epk/
     </header>
 
     <div class="wrap">
-      <section class="bio">
-        <span class="label">Bio</span>
-        {{ site.data.about.intro | markdownify }}
-      </section>
-
-      <section class="lineup">
-        <span class="label">Line-up</span>
-        {% for b in site.data.about.bios %}
-          <div class="lineup__item">
-            <h2>{{ b.name }}</h2>
-            <span class="lineup__role">{{ b.role }}</span>
-            <p>{{ b.bio }}</p>
-          </div>
-        {% endfor %}
-      </section>
-
       <section class="listen">
         <span class="label">Listen</span>
         <div class="listen__embed">
@@ -419,6 +404,22 @@ permalink: /epk/
           ></iframe>
         </div>
         <a class="watch__print-link" href="https://www.youtube.com/watch?v={{ video.id }}{% if video.start %}&t={{ video.start }}s{% endif %}">Watch: youtube.com/watch?v={{ video.id }}</a>
+      </section>
+
+      <section class="bio">
+        <span class="label">Bio</span>
+        {{ site.data.about.intro | markdownify }}
+      </section>
+
+      <section class="lineup">
+        <span class="label">Line-up</span>
+        {% for b in site.data.about.bios %}
+          <div class="lineup__item">
+            <h2>{{ b.name }}</h2>
+            <span class="lineup__role">{{ b.role }}</span>
+            <p>{{ b.bio }}</p>
+          </div>
+        {% endfor %}
       </section>
 
       <section class="photos">
