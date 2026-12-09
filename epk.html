@@ -261,13 +261,13 @@ permalink: /epk/
         margin: 0;
       }
 
-      .gallery figcaption {
+      .photo-credit {
         font-family: "Courier New", Courier, monospace;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         font-size: 10px;
         color: var(--dim);
-        margin-top: 8px;
+        margin: 0 0 20px;
       }
 
       .hero__image a,
@@ -424,19 +424,18 @@ permalink: /epk/
 
       <section class="photos">
         <span class="label">Photos</span>
+        <p class="photo-credit">All photos © Aura Skulskyte</p>
         <div class="gallery">
           <figure>
             <a href="{{ '/epk/assets/downloads/photo1-full.jpg' | relative_url }}" download="Foon - Press Photo 1.jpg">
               <img src="{{ '/epk/assets/photo1.jpg' | relative_url }}" alt="Foon live photo 1" width="333" height="500" loading="lazy">
             </a>
-            <figcaption>© Aura Skulskyte</figcaption>
             <a class="media-download" href="{{ '/epk/assets/downloads/photo1-full.jpg' | relative_url }}" download="Foon - Press Photo 1.jpg">Download</a>
           </figure>
           <figure>
             <a href="{{ '/epk/assets/downloads/photo2-full.jpg' | relative_url }}" download="Foon - Press Photo 2.jpg">
               <img src="{{ '/epk/assets/photo2.jpg' | relative_url }}" alt="Foon live photo 2" width="333" height="500" loading="lazy">
             </a>
-            <figcaption>© Aura Skulskyte</figcaption>
             <a class="media-download" href="{{ '/epk/assets/downloads/photo2-full.jpg' | relative_url }}" download="Foon - Press Photo 2.jpg">Download</a>
           </figure>
         </div>
